@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continental Drift Theory</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(160deg, #0b1220 0%, #111f38 40%, #1a365d 100%);
+            color: #e5edf7;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page {
+            width: min(1080px, 100%);
+            background: rgba(9, 17, 32, 0.78);
+            border: 1px solid rgba(148, 184, 255, 0.2);
+            border-radius: 18px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            padding: 18px 20px 14px;
+        }
+
+        /* HEADER FIXES */
+        .header {
+            padding: 8px 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(148, 184, 255, 0.22);
+            margin-bottom: 14px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header img {
+            width: 28px; height: 28px;
+            content: url('https://cdn-icons-png.flaticon.com/512/239/239995.png');
+        }
+        .header h1 {
+            font-size: clamp(1.05rem, 1.4vw + 0.8rem, 1.5rem);
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .back-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        /* ANIMATION AREA */
+        .map-area {
+            position: relative;
+            width: 100%;
+            height: clamp(520px, 62vw, 760px);
+            margin: 10px auto 8px;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(120, 183, 255, 0.3), transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(97, 140, 255, 0.2), transparent 45%),
+                linear-gradient(180deg, #123154 0%, #0d243f 45%, #0a1b2d 100%);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        /* CONTINENT IMAGES */
+        .continent {
+            position: absolute;
+            z-index: 2;
+            will-change: top, left;
+            object-fit: contain;
+            transform-origin: center center;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.42)) brightness(1.07) contrast(1.07);
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        
+        #africa {
+            top: 232px; left: 44%; width: 160px; height: 210px;
+        }
+        #namerica {
+            top: 162px; left: 34%; width: 255px; height: 205px;
+        }
+        #samerica {
+            top: 307px; left: 33%; width: 150px; height: 195px;
+        }
+        #europe,
+        #asia {
+            top: 120px; left: 49%; width: 330px; height: 240px;
+        }
+        #europe,
+        #asia {
+            display: block;
+            opacity: 1;
+        }
+        #australia {
+            top: 382px; left: 58%; width: 230px; height: 170px;
+        }
+        #antarctica {
+            top: 400px; left: 42%; width: 420px; height: 190px;
+        }
+
+        .dynamic-label {
+            position: absolute;
+            z-index: 5;
+            transform: translate(-50%, -50%);
+            color: #08263c;
+            font-weight: 800;
+            font-size: clamp(15px, 1.1vw, 20px);
+            text-shadow: 0 1px 1px rgba(255,255,255,0.35);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+
+        /* CONTROLS */
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        #play { background: linear-gradient(135deg, #16a34a, #15803d); }
+        #pause { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        #reset { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        #replay { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+        #speed {
+            background: #1f2f49;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 92px;
+        }
+
+        /* FOOTER */
+        .info {
+            text-align: center;
+            font-size: 0.93rem;
+            color: #c2d3e9;
+            padding: 8px 10px 12px;
+            line-height: 1.6;
+            border-top: 1px solid rgba(148, 184, 255, 0.22);
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .page { padding: 14px 12px 10px; border-radius: 14px; }
+            .map-area { height: 560px; }
+            .btn, #speed { font-size: 0.9rem; }
+
+            #africa { width: 126px; height: 164px; }
+            #namerica { width: 195px; height: 158px; }
+            #samerica { width: 114px; height: 150px; }
+            #europe, #asia { width: 250px; height: 182px; }
+            #australia { width: 170px; height: 125px; }
+            #antarctica { width: 320px; height: 145px; }
+            .dynamic-label { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+    <div class="header">
+        <div class="header-left">
+            <img alt="Globe">
+            <h1>Continental Drift Theory</h1>
+        </div>
+        <button class="back-btn" id="backBtn">← Back</button>
+    </div>
+
+    <div class="map-area">
+        <img class="continent" id="africa" src="africa.png" alt="Africa" draggable="false">
+        <img class="continent" id="namerica" src="northamerica.png" alt="North America" draggable="false">
+        <img class="continent" id="samerica" src="Southamerica.png" alt="South America" draggable="false">
+        <img class="continent" id="europe" src="eurasia.png" alt="Europe" draggable="false">
+        <img class="continent" id="asia" src="asia.png" alt="Asia" draggable="false">
+        <img class="continent" id="australia" src="australia.png" alt="Australia" draggable="false">
+        <img class="continent" id="antarctica" src="antartica.png" alt="Antarctica" draggable="false">
+        <div class="dynamic-label" id="eurasiaLabel">Eurasia</div>
+        <div class="dynamic-label" id="indiaLabel">India</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="play">▶ Play</button>
+        <button class="btn" id="pause">❙❙ Pause</button>
+        <button class="btn" id="reset">↺ Reset</button>
+        <button class="btn" id="replay">⟳ Replay</button>
+        <select id="speed">
+            <option value="1">1x</option>
+            <option value="0.5">0.5x</option>
+            <option value="2">2x</option>
+        </select>
+    </div>
+
+    <div class="info">
+        Continental Drift Theory explains that Earth's continents were once a single supercontinent called Pangaea, which split apart over millions of years to form today's landmasses.
+    </div>
+    </main>
+
+    <script>
+        const items = [
+            {
+                id: 'africa',
+                el: document.getElementById('africa'),
+                start: { top: 232, left: 44, rot: 3 },
+                end: { top: 220, left: 44, rot: 0 }
+            },
+            {
+                id: 'namerica',
+                el: document.getElementById('namerica'),
+                start: { top: 162, left: 34, rot: -8 },
+                end: { top: 105, left: 11, rot: 0 }
+            },
+            {
+                id: 'samerica',
+                el: document.getElementById('samerica'),
+                start: { top: 307, left: 33, rot: -12 },
+                end: { top: 280, left: 22, rot: 0 }
+            },
+            {
+                id: 'europe',
+                el: document.getElementById('europe'),
+                start: { top: 120, left: 49, rot: 4 },
+                end: { top: 84, left: 50, rot: -4 }
+            },
+            {
+                id: 'asia',
+                el: document.getElementById('asia'),
+                start: { top: 120, left: 49, rot: 4 },
+                end: { top: 90, left: 63, rot: 3 }
+            },
+            {
+                id: 'australia',
+                el: document.getElementById('australia'),
+                start: { top: 382, left: 58, rot: -24 },
+                end: { top: 325, left: 77, rot: 0 }
+            },
+            {
+                id: 'antarctica',
+                el: document.getElementById('antarctica'),
+                start: { top: 400, left: 42, rot: -4 },
+                end: { top: 445, left: 40, rot: 0 }
+            }
+        ];
+
+        const pangaeaCenter = { top: 285, left: 46 };
+        const expandAmount = 1.22;
+        items.forEach((item) => {
+            const startRot = item.start.rot ?? 0;
+            item.expand = {
+                top: pangaeaCenter.top + (item.start.top - pangaeaCenter.top) * expandAmount,
+                left: pangaeaCenter.left + (item.start.left - pangaeaCenter.left) * expandAmount,
+                rot: startRot * 0.4,
+                scale: 1.22
+            };
+            item.start.scale = 1;
+            item.end.scale = 1;
+        });
+
+
+        const playBtn = document.getElementById('play');
+        const pauseBtn = document.getElementById('pause');
+        const resetBtn = document.getElementById('reset');
+        const replayBtn = document.getElementById('replay');
+        const speedSel = document.getElementById('speed');
+        const backBtn = document.getElementById('backBtn');
+        const mapArea = document.querySelector('.map-area');
+        const eurasiaLabel = document.getElementById('eurasiaLabel');
+        const indiaLabel = document.getElementById('indiaLabel');
+        const europeEl = document.getElementById('europe');
+        const asiaEl = document.getElementById('asia');
+        const asiaClip = 'polygon(39% 0, 100% 0, 100% 100%, 36% 100%, 31% 62%, 37% 36%)';
+
+        const baseDuration = 6000;
+        let isPlaying = false;
+        let rafId = null;
+        let startTime = null;
+        let elapsed = 0;
+        let progress = 0;
+
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function getDuration() {
+            return baseDuration / parseFloat(speedSel.value || '1');
+        }
+
+        function applyProgress(t) {
+            const expandPhase = 0.32;
+
+            if (t < expandPhase) {
+                europeEl.style.clipPath = 'none';
+                asiaEl.style.clipPath = 'none';
+                asiaEl.style.opacity = '0';
+            } else {
+                europeEl.style.clipPath = 'none';
+                asiaEl.style.clipPath = asiaClip;
+                asiaEl.style.opacity = '1';
+            }
+
+            items.forEach((item) => {
+                let cTop;
+                let cLeft;
+                let cRot;
+                let cScale;
+
+                if (t <= expandPhase) {
+                    const p = easeInOutCubic(t / expandPhase);
+                    cTop = lerp(item.start.top, item.expand.top, p);
+                    cLeft = lerp(item.start.left, item.expand.left, p);
+                    cRot = lerp(item.start.rot ?? 0, item.expand.rot ?? 0, p);
+                    cScale = lerp(item.start.scale ?? 1, item.expand.scale ?? 1.22, p);
+                } else {
+                    const p = easeInOutCubic((t - expandPhase) / (1 - expandPhase));
+                    cTop = lerp(item.expand.top, item.end.top, p);
+                    cLeft = lerp(item.expand.left, item.end.left, p);
+                    cRot = lerp(item.expand.rot ?? 0, item.end.rot ?? 0, p);
+                    cScale = lerp(item.expand.scale ?? 1.22, item.end.scale ?? 1, p);
+                }
+
+                item.el.style.top = `${cTop.toFixed(2)}px`;
+                item.el.style.left = `${cLeft.toFixed(2)}%`;
+                item.el.style.transform = `rotate(${cRot.toFixed(2)}deg) scale(${cScale.toFixed(3)})`;
+            });
+
+            const mapRect = mapArea.getBoundingClientRect();
+            const europeRect = europeEl.getBoundingClientRect();
+            const asiaRect = asiaEl.getBoundingClientRect();
+
+            const eurCenterX = t < expandPhase
+                ? (europeRect.left + europeRect.right) / 2
+                : ((europeRect.left + europeRect.right) / 2 + (asiaRect.left + asiaRect.right) / 2) / 2;
+            const eurCenterY = t < expandPhase
+                ? (europeRect.top + europeRect.bottom) / 2
+                : ((europeRect.top + europeRect.bottom) / 2 + (asiaRect.top + asiaRect.bottom) / 2) / 2;
+
+            const eurLabelOffsetX = t < expandPhase ? 0 : -58;
+            const eurLabelOffsetY = t < expandPhase ? 0 : -24;
+
+            eurasiaLabel.textContent = t < expandPhase ? 'Eurasia' : 'Europe - Asia';
+            eurasiaLabel.style.left = `${eurCenterX - mapRect.left + eurLabelOffsetX}px`;
+            eurasiaLabel.style.top = `${eurCenterY - mapRect.top + eurLabelOffsetY}px`;
+
+            indiaLabel.style.left = `${eurCenterX - mapRect.left}px`;
+            indiaLabel.style.top = `${eurCenterY - mapRect.top + 26}px`;
+
+            const indiaFade = t < expandPhase ? 1 : 0;
+            indiaLabel.style.opacity = `${indiaFade}`;
+        }
+
+        function setButtons() {
+            playBtn.disabled = isPlaying || progress >= 1;
+            pauseBtn.disabled = !isPlaying;
+        }
+
+        function stopLoop() {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            isPlaying = false;
+            startTime = null;
+            setButtons();
+        }
+
+        function tick(ts) {
+            if (!isPlaying) return;
+
+            const duration = getDuration();
+            if (startTime === null) {
+                startTime = ts - elapsed;
+            }
+
+            elapsed = ts - startTime;
+            progress = Math.max(0, Math.min(elapsed / duration, 1));
+            applyProgress(progress);
+
+            if (progress < 1) {
+                rafId = requestAnimationFrame(tick);
+                return;
+            }
+
+            stopLoop();
+        }
+
+        function resetPang() {
+            stopLoop();
+            elapsed = 0;
+            progress = 0;
+            applyProgress(0);
+            setButtons();
+        }
+
+        function playAnim() {
+            if (isPlaying || progress >= 1) return;
+            isPlaying = true;
+            setButtons();
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function pauseAnim() {
+            stopLoop();
+        }
+
+        function replayAnim() {
+            resetPang();
+            playAnim();
+        }
+
+        playBtn.addEventListener('click', playAnim);
+        pauseBtn.addEventListener('click', pauseAnim);
+        resetBtn.addEventListener('click', resetPang);
+        replayBtn.addEventListener('click', replayAnim);
+
+        speedSel.addEventListener('change', () => {
+            const duration = getDuration();
+            elapsed = progress * duration;
+            if (isPlaying) {
+                startTime = performance.now() - elapsed;
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+            window.location.href = 'index.html';
+        });
+
+        window.addEventListener('load', resetPang);
+    </script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continental Drift Theory</title>
+    <meta name="description" content="A comprehensive educational resource on Continental Drift Theory, featuring interactive elements, animations, and assessments.">
+    <meta name="keywords" content="continental drift, Pangaea, plate tectonics, geology education">
+    <meta name="author" content="Educational Hub">
+
+    <!-- PRELOAD CRITICAL RESOURCES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* BASE SYSTEM */
+        :root {
+            /* LIGHT MODE */
+            --bg-main: #ffffff;
+            --bg-secondary: #f5f7fa;
+            --bg-accent: #2d3748;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --highlight: #2b6cb0;
+            --border: #e2e8f0;
+            --switch-inactive: #000000;
+            --switch-active: #00ff00;
+            --switch-knob: #ffffff;
+        }
+
+        .dark-mode {
+            /* DARK MODE */
+            --bg-main: #1a202c;
+            --bg-secondary: #2d3748;
+            --bg-accent: #2b6cb0;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --highlight: #3182ce;
+            --border: #4a5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--bg-accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--highlight);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* LIGHT/DARK SWITCH */
+        .mode-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+        }
+
+        .switch-wrapper {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--switch-inactive);
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .switch-knob {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--switch-knob);
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .switch-active .switch-knob {
+            transform: translateX(30px);
+            background-color: var(--switch-knob);
+        }
+
+        .switch-active .switch-wrapper {
+            background-color: var(--switch-active);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background-color: var(--highlight);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #1a4a80;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* MAIN CONTENT */
+        img {
+            width: 800px;
+            height: 400px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-heading {
+            font-size: 2.2rem;
+            color: var(--highlight);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--highlight);
+        }
+
+        .content-section {
+            background-color: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            margin-left: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--highlight);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 1rem 40px;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: var(--highlight);
+            border: 4px solid var(--bg-accent);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .left::after { right: -12px; }
+        .right::after { left: -13px; }
+
+        .timeline-content {
+            background-color: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* ANIMATION SECTION */
+        .animation-block {
+            background-color: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .animation-block h2 {
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .animation-block p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .drift-stage {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: radial-gradient(circle at 50% 45%, #5aa6d6 0%, #266f9d 40%, #1e5175 100%);
+            border: 4px solid rgba(255,255,255,0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .drift-stage svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .continent path {
+            stroke: rgba(22, 48, 33, 0.7);
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .continent-label {
+            fill: #13354a;
+            font-size: 14px;
+            font-weight: 700;
+            text-anchor: middle;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .drift-controls {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .drift-controls button {
+            padding: 0.7rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--highlight);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .drift-controls button:hover {
+            filter: brightness(0.95);
+        }
+
+        .drift-controls input[type="range"] {
+            width: min(340px, 70vw);
+        }
+
+        .drift-year {
+            min-width: 160px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .drift-note {
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* QUIZ SECTION */
+        .quiz-block {
+            background: linear-gradient(135deg, var(--highlight) 0%, var(--bg-accent) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-block h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .quiz-block p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--bg-accent);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--highlight);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 2rem;
+                background-color: var(--bg-accent);
+                padding: 1.5rem;
+                border-radius: 8px;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .left::after, .right::after {
+                left: 18px;
+            }
+
+            .right {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">CONTINENTAL DRIFT THEORY</div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#overview">Overview</a>
+                <a href="#evidence">Evidence</a>
+                <a href="#history">History</a>
+                <a href="#applications">Applications</a>
+            </div>
+
+            <!-- LIGHT/DARK SWITCH -->
+            <div class="mode-switch">
+                <span id="modeText">Dark Mode</span>
+                <div class="switch-wrapper" id="switchWrapper">
+                    <div class="switch-knob" id="switchKnob"></div>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">&#9776;</div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Continental Drift Theory</h1>
+            <p>Discover how Earth's continents have moved over millions of years – from the supercontinent Pangaea to the world we know today.</p>
+            <a href="#overview" class="btn">Explore The Theory</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- OVERVIEW SECTION -->
+        <div class="content-section" id="overview">
+            <h2 class="section-heading">Overview of Continental Drift</h2>
+           <p>The Continental Drift Theory posits that Earth’s continents are not static fixtures on the planet’s surface but have migrated across geological time scales – a process driven by forces deep within the planet. First conceptualized in antiquity by scholars like Aristotle, but formalized in the early 20th century by Alfred Wegener, this theory fundamentally reshaped our understanding of Earth science.</p>
+            <p>At its core, the theory argues that approximately 335 million years ago (during the Carboniferous-Permian transition), all of Earth’s landmasses were fused into a single supercontinent known as <strong>Pangaea</strong> – derived from the Greek words <em>pan</em> ("all") and <em>gaia</em> ("Earth"). Pangaea was surrounded by a global ocean called <strong>Panthalassa</strong> ("all seas").</p>
+            
+            <h3>The Breakup of Pangaea</h3>
+            <p>The fragmentation of Pangaea began around 175 million years ago in the Jurassic Period, triggered by rising mantle plumes that weakened the continental crust. The initial rifting split Pangaea into two major landmasses:</p>
+            
+            <ul>
+                <li><strong>Laurasia</strong>: Occupied the northern hemisphere, encompassing modern-day North America, Europe, Asia (excluding India), and Greenland.</li>
+                <li><strong>Gondwana</strong>: Dominated the southern hemisphere, including South America, Africa, Antarctica, Australia, India, and the Arabian Peninsula.</li>
+                <img src="laurasia.jpeg" alt="LnG">
+                </ul>
+                
+                <p>Subsequent rifting events continued to shape these landmasses into their current configurations. For example:</p>
+                <ul>
+                    <li>~130 million years ago: South America split from Africa, opening the South Atlantic Ocean.</li>
+                    <li>~80 million years ago: India began drifting northward, eventually colliding with Asia ~50 million years ago – forming the Himalayan mountain range (still rising today at ~5mm per year).</li>
+                    <li>~45 million years ago: Australia separated from Antarctica and drifted northward.</li>
+                    </ul>
+                    <h3>How Continents Move: The Mechanism Behind Drift</h3>
+                    <p>Initially, Wegener struggled to identify a plausible driving force, proposing centrifugal force or tidal pull – both later disproven. The modern understanding, rooted in <strong>plate tectonics</strong> (formalized in the 1960s), explains movement through:</p>
+                    <ul>
+                        <li><strong>Mantle Convection</strong>: Heat from Earth’s core creates convection currents in the semi-fluid asthenosphere (upper mantle). These currents drag tectonic plates – which carry both continents and ocean floors – across the surface.</li>
+                        <img src="MC.jpeg" alt="MC">
+                        <li><strong>Seafloor Spreading</strong>: At mid-ocean ridges, magma rises, cools, and forms new oceanic crust, pushing existing crust outward. This process was confirmed by magnetic striping patterns on the seafloor, where alternating bands of magnetized rock align with Earth's magnetic field at the time of formation.</li>
+                        <img src="SFS.jpg" alt="SfS">
+                        <li><strong>Slab Pull & Ridge Push</strong>: Older, denser oceanic crust sinks into the mantle at subduction zones (slab pull), while elevated mid-ocean ridges push tectonic plates outward (ridge push).</li>
+                        <img src="SpnRl.jpg" alt="SpnRl">
+                        </ul>
+        </div>
+
+        <!-- EVIDENCE SECTION -->
+        <div class="content-section" id="evidence">
+            <h2 class="section-heading">Key Evidence Supporting the Theory</h2>
+            <section id="evidence" class="content-section">
+    
+            <h3>Geological & Topographical Evidence</h3>
+            <p>The most visible proof of continental drift lies in the near-perfect fit of continental coastlines. When South America’s eastern shore is aligned with Africa’s western coast, the match extends beyond surface geography – deep-sea bathymetric maps reveal that the continental shelves (the submerged extensions of continents) fit together even more precisely than the visible coastlines.</p>
+            <img src="GnTe.jpg" alt="GnTe">
+            <p>Additionally, mountain ranges that appear truncated on one continent continue seamlessly on another:
+            <ul>
+                <li>The Appalachian Mountains in North America extend eastward under the Atlantic Ocean and reappear as the Caledonian Mountains in Scotland and Norway.</li>
+                <li>The Karoo Supergroup – a sequence of sedimentary and igneous rocks in southern Africa – matches identically aged formations in South America, Antarctica, and Australia.</li>
+                <li>Diamond-bearing kimberlite pipes in South Africa correlate with similar formations in Brazil, indicating these regions were once adjacent.</li>
+                </ul>
+                </p>
+                    
+            <h3>Fossil Evidence</h3>
+                    <p>Fossil records provide irrefutable proof of past continental connections. Species with limited dispersal capabilities are found across continents that are now separated by vast oceans, confirming they evolved when landmasses were joined:</p>
+                    <ul>
+                        <li><strong>Mesosaurus</strong>: A small freshwater reptile (~300 million years old) whose fossils are found <em>only</em> in the Permian-aged rocks of eastern South America and southern Africa. These creatures could not have swum across the Atlantic Ocean, proving the continents were connected.</li>
+                        <li><strong>Glossopteris Flora</strong>: Fossils of this seed fern are found across South America, Africa, India, Antarctica, and Australia. The plants required mild, temperate climates, confirming these continents were once positioned closer to the equator.</li>
+                        <li><strong>Cynognathus</strong>: A carnivorous therapsid whose fossils exist in South America and Africa, further validating the connection between these continents.</li>
+                    </ul>
+                    <p>Notably, marine invertebrates like trilobites and brachiopods show consistent distribution patterns across formerly connected continents, with identical species appearing in rocks of the same age on separate landmasses.</p>
+                    <img src="Fe.jpg" alt="Fe">
+            <h3>Climatological & Paleomagnetic Evidence</h3>
+            <p>Ancient climate indicators reveal how continental positions shaped Earth’s past climate systems:</p>
+            <ul>
+                <li><strong>Glacial Deposits</strong>: Tillites (rocks formed from glacial debris) dating to the Permian Period are found in South America, Africa, India, Antarctica, and Australia. When these continents are reconstructed into Pangaea, the tillites form a single continuous glacial sheet centered over the South Pole – proving these regions were once adjacent to the polar ice cap.</li>
+                <li><strong>Coal & Coral Reefs</strong>: Coal deposits form in warm, swampy environments. Extensive coal beds from the Carboniferous Period are found in North America, Europe, and Asia – evidence these regions were near the equator when the coal formed. Meanwhile, fossilized coral reefs (which require warm, shallow waters) are found in cold regions like Siberia and Canada, indicating these areas were once tropical.</li>
+                <li><strong>Paleomagnetism</strong>: As molten rock cools, magnetic minerals align with Earth’s magnetic field. Studies of ancient lava flows show that continents have shifted relative to the magnetic poles over time. For example, rocks from 200 million years ago in North America indicate the continent was located near the equator, while rocks from the same period in Europe show it was positioned further south.</li>
+                </ul>
+                <p>Paleomagnetic data also confirms that Earth’s magnetic poles have reversed multiple times throughout history – a phenomenon that further supports plate movement, as magnetic striping on the seafloor (parallel to mid-ocean ridges) records these reversals as new crust forms.</p>
+                <img src="GnP.jpg" alt="GnP">
+                </div>
+                
+        </div>
+
+        <!-- HISTORY SECTION -->
+        <div class="content-section" id="history">
+            <h2 class="section-heading">Historical Development</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                       <h3>Pre-19th Century: Early Observations</h3>
+                       <p>As early as the 16th century, mapmakers noticed the complementary shapes of continents. In 1596, Abraham Ortelius, a Flemish cartographer, published <em>Thesaurus Geographicus</em> and noted that "the coastlines of Africa and South America appear to have been torn apart." However, his observations were dismissed as coincidental.</p>           <p>In the 18th century, French geographer Antonio Snider-Pellegrini published maps in 1858 showing how continents might have fit together, but his work lacked geological evidence and was largely ignored.</p>  
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                       <h3>1912: Alfred Wegener’s Formal Proposal</h3>
+                        <p>Alfred Wegener, a German meteorologist and polar explorer, presented his comprehensive theory to the German Geological Society. In his 1915 book <em>The Origin of Continents and Oceans</em>, he synthesized fossil, geological, and climatological evidence to argue that continents drift.</p>
+                        <p>Wegener faced fierce opposition from the geological community, who rejected his proposal because he could not explain the mechanism of movement. Most scientists at the time believed Earth was a rigid sphere, and the idea of continents "drifting" through solid oceanic crust seemed impossible.</p>
+                        
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1920s–1950s: Resistance and Further Evidence</h3>
+                        <p>Despite criticism, Wegener continued refining his theory until his death in 1930 during an expedition to Greenland. In the 1930s, South African geologist Alexander du Toit published <em>Our Wandering Continents</em>, which expanded on Wegener’s work and provided additional evidence from southern hemisphere continents.</p>
+                        <p>However, the theory remained controversial until the mid-20th century, when advances in oceanography began to uncover new clues.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                     <h3>1960s: The Plate Tectonics Revolution</h3>
+                     <p>In the 1950s, Harry Hess proposed seafloor spreading – the idea that new oceanic crust forms at mid-ocean ridges and spreads outward, pushing continents apart. This solved the mechanism problem that had plagued Wegener’s theory.</p>
+                     <p>Key breakthroughs included:
+                     <ul>
+                         <li>1953: Marie Tharp and Bruce Heezen mapped the Mid-Atlantic Ridge, revealing its massive scale and central rift valley.</li>
+                         <li>1963: Fred Vine and Drummond Matthews proposed the magnetic striping hypothesis, which was confirmed by seafloor surveys – proving seafloor spreading occurs.</li>
+                         <li>1968: The Deep Sea Drilling Project (DSDP) confirmed that oceanic crust is youngest at ridges and oldest near continents, validating seafloor spreading and continental drift.</li>
+                         </ul>
+                         </p>
+                         <p>By the late 1960s, plate tectonics was widely accepted as the unifying theory of Earth science, incorporating and validating Wegener’s original ideas about continental drift.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANIMATION SECTION -->
+        <div class="content-section" id="animation">
+            <h2 class="section-heading">Animation of Continental Drift Theory</h2>
+            <p>Visualize the breakup of Pangaea with our example animation – track how continents shifted over millions of years and see projections for Earth's future.</p>
+            <p>
+                <a href="animation.html" class="btn">Open Continental Drift Animation</a>
+            </p>
+            <img src="animation.jpg" alt="animate"/>
+        </div>
+
+        <!-- MODERN APPLICATIONS SECTION -->
+        <div class="content-section" id="applications">
+            <h2 class="section-heading">Modern Applications</h2>
+           <h3>Natural Hazard Mitigation</h3>
+           <p>Understanding continental drift and plate tectonics is critical for protecting communities from natural disasters:</p>
+           <li><strong>Earthquake Prediction</strong>: Seismic activity is concentrated along plate boundaries. For example, the Pacific Ring of Fire – where 90% of the world’s earthquakes occur – is a direct result of convergent and transform plate interactions. Scientists use historical drift patterns to map high-risk zones and develop building codes that withstand ground shaking.</li>
+           <li><strong>Volcanic Hazard Assessment</strong>: Hotspots (e.g., Hawaii, Yellowstone) form as continents move over mantle plumes. By tracking continental movement relative to hotspots, geologists can predict future volcanic activity and identify areas suitable for geothermal energy development.</li>
+           <li><strong>Tsunami Preparedness</strong>: Subduction zones (e.g., Japan Trench, Peru-Chile Trench) generate the most destructive tsunamis. Reconstructing past subduction events helps model tsunami propagation paths and design early warning systems.</li>
+           </ul>
+           <img src="NHM.jpg" alt="NHM">
+        </div>
+<div class="content-section" id="applications">
+    <h3>Resource Exploration</h3>
+    <p>Continental drift directly influences the distribution of Earth’s natural resources:</p>
+    <ul>
+        <li><strong>Mineral Deposits</strong>: Many ore bodies form at convergent boundaries or in regions where continents collided. For example, the Witwatersrand Basin in South Africa – the world’s largest gold deposit – formed when ancient continental collisions compressed and metamorphosed sedimentary rocks. Similar deposits are found in South America, confirming the continents were once connected.</li>
+        <li><strong>Petroleum Reserves</strong>: Oil and gas form when organic matter is buried under thick sediment layers. Ancient rift basins (e.g., the North Sea, formed by Pangaea’s breakup) trapped organic-rich sediments that matured into hydrocarbons over millions of years.</li>
+        <li><strong>Groundwater Management</strong>: Aquifers are shaped by tectonic activity. In regions like the Great Artesian Basin in Australia – formed as the continent drifted north – understanding past and future drift patterns helps predict long-term changes to groundwater flow.</li>
+        <img src="RE.jpg" alt="RE">
+        </ul>
+        </div>
+       <div class="content-section" id="applications">
+            <h3>Biological Evolution & Conservation</h3>
+            <p>Continental movement has driven the evolution of life on Earth:</p>
+            <ul>
+                <li><strong>Biodiversity Hotspots</strong>: Isolated continents like Australia developed unique ecosystems because their separation prevented gene flow with other landmasses. Marsupials, which evolved in South America, migrated to Australia when the continents were connected via Antarctica, and diversified in isolation.</li>
+                <li><strong>Species Dispersal</strong>: The breakup of Gondwana allowed species like lemurs to reach Madagascar, while the collision of India with Asia introduced new species to both continents.</li>
+                <li><strong>Climate Change Projections</strong>: As continents continue to move (North America is drifting west at ~2 cm/year, Eurasia at ~1 cm/year), their positions will alter ocean currents and atmospheric circulation patterns. This affects long-term climate models used to predict future temperature and precipitation shifts.</li>
+                </ul>
+                <p>Conservation efforts now incorporate plate tectonic data to prioritize protected areas that will remain stable as continents shift, ensuring species have viable habitats for millennia to come.</p>
+                <img src="BEnc.jpg" alt="BenC">
+                </div>
+                </div>
+        <!-- QUIZ SECTION -->
+        <div class="quiz-block" id="quiz-block">
+            <h2 class="section-heading">Test Your Knowledge!</h2>
+            <p>Challenge yourself with our comprehensive quiz covering evidence, key figures, and modern applications.</p>
+            <a href="https://wayground.com/join/pre-game/running/U2FsdGVkX19zz%252BKN76iZ53h3su4%252F0Haca1zp3nI993ltZO%252BqTHKQBq2zI%252BafQINbEwwuGuBWyzDEUk3HlC25HpGIMtWxBQ%252F6DKaM5DxPUmM%253D/start?utm_id=97758_v0_s00_e0_tv0" class="btn">Start Knowledge Exercise</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#overview">Back to Top</a>
+            <a href="https://www.livescience.com/37529-continental-drift.html" class = "link"> Educational resources </a>
+            <a href="#">Teacher Materials</a>
+            <a href="#">About Us</a>
+        </div>
+        <p>&copy; 2026 Continental Drift theory | All Rights Reserved</p>
+    </footer>
+
+    <!-- ADVANCED SCRIPT -->
+    <script>
+        // MOBILE MENU TOGGLE
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // LIGHT/DARK MODE FUNCTIONALITY
+        const switchWrapper = document.getElementById('switchWrapper');
+        const switchKnob = document.getElementById('switchKnob');
+        const modeText = document.getElementById('modeText');
+        const body = document.body;
+
+        // Initialize mode from localStorage or system preference
+        if (localStorage.getItem('darkMode') === 'true' || 
+            (localStorage.getItem('darkMode') === null && 
+             window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            body.classList.add('dark-mode');
+            switchWrapper.classList.add('switch-active');
+            modeText.textContent = 'Light Mode';
+        }
+
+        // Toggle mode on click
+        switchWrapper.addEventListener('click', () => {
+            const isDark = body.classList.toggle('dark-mode');
+            switchWrapper.classList.toggle('switch-active');
+            
+            localStorage.setItem('darkMode', isDark);
+            modeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // SCROLL-TRIGGERED QUIZ SECTION
+        const quizBlock = document.getElementById('quiz-block');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    quizBlock.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        observer.observe(quizBlock);
+
+        // SMOOTH SCROLLING
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function smoothScrollTo(targetY, duration = 800) {
+            const startY = window.scrollY || window.pageYOffset;
+            const distance = targetY - startY;
+            const startTime = performance.now();
+
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function step(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = easeInOutCubic(progress);
+                window.scrollTo(0, startY + distance * eased);
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const href = anchor.getAttribute('href');
+                if (!href || href === '#') return;
+
+                const target = document.querySelector(href);
+                if (!target) return;
+
+                e.preventDefault();
+                if (prefersReducedMotion) {
+                    target.scrollIntoView();
+                    return;
+                }
+
+                const targetY = target.getBoundingClientRect().top + window.pageYOffset;
+                smoothScrollTo(targetY, 900);
+            });
+        });
+
+    </script>
+</body>
+</html>
+
+
